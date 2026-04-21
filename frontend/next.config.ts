@@ -1,0 +1,16 @@
+import type { NextConfig } from 'next';
+
+const nextConfig: NextConfig = {
+  output: 'standalone',
+  async rewrites() {
+    // Proxy /api/* to the Laravel backend in development
+    return [
+      {
+        source: '/api/:path*',
+        destination: `${process.env.NEXT_PUBLIC_API_URL?.replace('/api/v1', '')}/:path*`,
+      },
+    ];
+  },
+};
+
+export default nextConfig;
